@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="../src/output.css" rel="stylesheet">
+     <script src="src/scripts.js" defer></script>
+ </head>
+ <body class="bg-gray-50 font-sans">
+     <main class="min-h-screen bg-white max-w-md mx-auto px-6 py-8">    
+         <!--Section 2: SIGN UP-->  
+           <section class="sign-up">
+             <h1 class="text-ig font-medium text-gray-300">SIGN UP</h1>
+             <div class="flex justify-between items-center mt-24 mb-10 px-2">
+                 <div class="back">
+                     <a href="#" class="text-4xl text-gray-600 hover:text-green-700">&larr;</a>
+                 </div>
+                 <span class="bg-green-50 text-green-700 px-5 py-2 rounded-full text-sm font-medium">Step 1 of 3</span>
+             </div>
+             <div class="px-4 signup-content">
+                 <h3 class="text-3xl text-gray-900 font-bold text-center mb-4">Create Your Account</h3>
+                 <p class="text-gray-500 text-base leading-relaxed mb-8">Start managing your poultry farm records </p>
+             </div>
+                <form id="signupForm">     
+                    <div class="space-y-9 form-group">
+                        <label for="fullname" class="block text-base font-semibold mb-4">Full Name</label>
+                        <input type="text" id="fullname" 
+                        class="w-full h-14 border border-gray-200 rounded-x1 px-4 outline-none focus:border-green-700 focus:ring-1 focus:ring-green-700">
+                    </div>
+                    <div class="form-groups">
+                        <label for="email"class="block text-base font-semibold mb-4">Email Address or Phone Number</label>
+                        <input type="text"class="w-full h-14 border border-gray-200 rounded-x1 px-4 outline-none focus:border-green-700" id="email">
+                        <input type="email" id="email"
+                         class="w-full h-14 border border-gray-200 rounded-x1 px-4 outline-none focus:border-green-700 focus:ring-1 focus:ring-green-700">
+                    </div>
+                    <div class="mb-10 form-group-password-group">
+                        <label  for="password"class="block text-base font-semibold mb-4">Create Password</label>
+                        <div class="relative">
+                            <input type="text"class="w-full h-14 border border-gray-200 rounded-x1 px-4 outline-none focus:border-green-700" id="password">
+                            <input type="password" id="password" name="password"
+                             class="w-full h-14 borderborder-gray-200 rounded-x1 px-4 outline-none focus:border-green-700" focus:ring-1 focus:ring-green-700">
+                            <button type="button" onclick="togglePassword()"
+                             class="absolute right-4 top-1/2-translate-y-1/2 text-gray-500">Show</button>
+                    </div>
+                    <button type="submit" 
+                    class="w-full bg-green-700 hover:bg-green-800 text-white py-5 rounded-lg font-semibold transition duration-300">SIGN UP</button>
+                </form>
+                <P class="text-center text-gray-500 text-sm mt-8">Don't have an account?
+                    <a href="#" class="font-semibold text-gray-600 hover:text-green-700">Create Account</a>
+                </P>
+             </div>
+         </section>
+        </main>
+    </body>
+</html>
