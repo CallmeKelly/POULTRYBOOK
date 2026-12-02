@@ -16,3 +16,13 @@
   .er{ @apply mt-2 min-h-4 text-xs text-red-600; }
   .er-ok{ @apply text-brand; }
 }
+
+@layer components {
+  .rowc{ @apply mb-3 flex items-center gap-3 rounded-xl border border-edge p-3.5; }
+  .ico{ @apply flex h-10 w-10 flex-none items-center justify-center rounded-full bg-mint text-lg; }
+  .sw{ @apply relative block h-7 w-12 flex-none cursor-pointer rounded-full bg-off transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-transform; }
+  .swi:checked + .sw{ @apply bg-brand after:translate-x-5; }
+  .tile{ @apply flex-1 rounded-xl border border-edge px-1 py-2 text-center; }
+  .badge{ @apply rounded-full px-2.5 py-0.5 text-[11px] font-semibold; }
+  .card2{ @apply mb-3.5 rounded-xl border border-edge p-3.5; }
+}

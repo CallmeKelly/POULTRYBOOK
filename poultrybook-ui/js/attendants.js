@@ -1,6 +1,6 @@
 import { api } from './api.js'
-import { $, esc, requireAuth, showError, mountNav } from './ui.js'
-requireAuth(); mountNav('attendants')
+import { $, esc, requireAuth, showError } from './ui.js'
+requireAuth()
 let all = []
 const render = () => {
   const q = $('q').value.toLowerCase(), rows = all.filter((a) => a.name.toLowerCase().includes(q))

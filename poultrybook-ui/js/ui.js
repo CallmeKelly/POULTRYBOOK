@@ -17,10 +17,13 @@ export function onSubmit(form, fn) {
   })
 }
 
-// Bottom navigation for the main app pages
+export const param = (k) => new URLSearchParams(location.search).get(k)
+export const me = () => { try { return JSON.parse(localStorage.getItem('pb_me') || '{}') } catch { return {} } }
+export const contactParts = (m) => { const c = m.contact || ''; return { email: m.email ?? (c.includes('@') ? c : ''), phone: m.phone ?? (c && !c.includes('@') ? c : '') } }
+// Bottom navigation for the three main tabs (Overview, Flocks, Alerts)
 export function mountNav(active) {
-  const items = [['attendants', '/attendants', '👥', 'Attendants'], ['roles', '/roles', '🏷️', 'Roles'], ['settings', '/settings', '⚙️', 'Settings']]
-  const main = document.querySelector('main'); main.style.paddingBottom = '84px'
-  main.parentElement.insertAdjacentHTML('beforeend', `<nav class="absolute inset-x-0 bottom-0 flex border-t border-edge bg-card pb-[env(safe-area-inset-bottom,0px)]">${items.map(([k, href, ic, label]) =>
-    `<a href="${href}" class="flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold ${k === active ? 'text-brand' : 'text-muted'}"><span class="text-lg">${ic}</span>${label}</a>`).join('')}</nav>`)
+  const items = [['overview', '/overview', '▦', 'Overview'], ['flocks', '/flocks', '🛡️', 'Flocks'], ['alerts', '/alerts', '🔔', 'Alerts']]
+  const main = document.querySelector('main'); main.style.paddingBottom = '96px'
+  main.parentElement.insertAdjacentHTML('beforeend', `<nav class="absolute inset-x-3.5 bottom-3 z-10 flex gap-1 rounded-2xl border border-edge bg-card p-1.5 shadow-sm">${items.map(([k, href, ic, label]) =>
+    `<a href="${href}" class="flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold ${k === active ? 'bg-mint text-brand' : 'text-ink'}"><span class="text-lg leading-none">${ic}</span>${label}</a>`).join('')}</nav>`)
 }
